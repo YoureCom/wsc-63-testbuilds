@@ -7,6 +7,6 @@ gh release list --limit 200 --json tagName,publishedAt --jq 'sort_by(.publishedA
 while IFS=$'\t' read -r tag published; do
   keep=$((keep+1)); week="$(date -u -d "$published" +%G-%V)"
   if [ "$keep" -le 7 ]; then week_seen[$week]=1; continue; fi
-  if [ -z "${week_seen[$week]:-}" ] && [ "${#week_seen[@]}" -lt 11 ]; then week_seen[$week]=1; continue; fi
+  if [ -z "${week_seen[$week]:-}" ] && [ "${#week_seen[@]}" -lt 4 ]; then week_seen[$week]=1; continue; fi
   gh release delete "$tag" --cleanup-tag --yes
 done
